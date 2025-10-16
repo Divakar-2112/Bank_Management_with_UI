@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="close-btn"><a href="{{ url_for('dashboard') }}" class="btn btn-secondary">&times;</a></div>
+<h2 class="mb-3">💡 Pay Bill</h2>
+<p class="lead">Hello, <strong>{{ session['name'] }}</strong></p>
+<p class="lead">Current Balance: <strong>₹{{ balance }}</strong></p>
+<form method="POST">
+    <div class="mb-3">
+        <label for="bill" class="form-label">Select Biller</label>
+        <select class="form-select" id="bill" name="bill" required>
+            <option value="" disabled selected>Select a biller</option>
+            <option value="Electricity">Electricity</option>
+            <option value="Water">Water</option>
+            <option value="Internet">Internet</option>
+            <option value="Gas">Gas</option>
+            <option value="Phone">Phone</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label for="biller" class="form-label">Biller Name</label>
+        <input type="text" class="form-control" id="biller" name="biller" required>
+    </div>
+    <div class="mb-3">
+        <label for="amount" class="form-label">Amount (in ₹)</label>
+        <input type="number" class="form-control" id="amount" name="amount" min="1" step="any" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Pay Bill</button>
+</form>
+{% endblock %}

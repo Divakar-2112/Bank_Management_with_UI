@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center hero">
+    <h1 class="display-6">🏦 Welcome to Private Bank</h1>
+    <p class="lead">Securely manage your account online</p>
+    {% if 'user_id' not in session %}
+        <a href="{{ url_for('signup') }}" class="btn btn-success btn-lg me-2">Signup</a>
+        <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg">Login</a>
+    {% else %}
+        <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg">Go to Dashboard</a>
+    {% endif %}
+</div>
+{% endblock %}

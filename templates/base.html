@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Private Bank</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-gradient">
+  <div class="container">
+    <div class="d-flex align-items-center">
+      <div class="hamburger" id="hamburger" aria-hidden="true">&#9776;</div>
+      <a class="navbar-brand ms-3" href="{{ url_for('home') }}">🏦 <span class="brand">Private Bank</span></a>
+    </div>
+
+    <ul class="navbar-nav ms-auto d-flex flex-row align-items-center gap-2">
+      {% if 'user_id' in session %}
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('profile') }}">👤 {{ session.get('name') }}</a></li>
+        <li class="nav-item"><a class="nav-link btn-ghost" href="{{ url_for('logout') }}">Logout</a></li>
+      {% else %}
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('login') }}">Login</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('signup') }}">Signup</a></li>
+      {% endif %}
+    </ul>
+  </div>
+
+  <div class="menu" id="sideMenu" aria-hidden="true">
+    <div class="menu-header">
+      <h4>Menu</h4>
+      <div class="close-btn" id="closeBtn">&times;</div>
+    </div>
+    <ul class="menu-list">
+      <li><a href="{{ url_for('home') }}">Home</a></li>
+      <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+      <li><a href="{{ url_for('deposit') }}">Deposit</a></li>
+      <li><a href="{{ url_for('withdraw') }}">Withdraw</a></li>
+      <li><a href="{{ url_for('paybill') }}">Pay Bills</a></li>
+      <li><a href="{{ url_for('transactions') }}">Transactions</a></li>
+      <li><a href="{{ url_for('transfer') }}">Transfer</a></li>
+      <li><a href="{{ url_for('profile') }}">Profile</a></li>
+      <li><a href="{{ url_for('settings') }}">Settings</a></li>
+      <li><a href="{{ url_for('logout') }}">Logout</a></li>
+    </ul>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+</nav>
+
+<div class="container mt-4">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="alerts-wrapper">
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }} fade show" role="alert">
+          {{ message }}
+        </div>
+      {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</div>
+
+<!-- ======= Footer Section ======= -->
+<footer class="bg-dark text-light mt-5 py-4">
+  <div class="container">
+    <div class="row gy-3">
+      <!-- Brand & About -->
+      <div class="col-md-4">
+        <h5 class="fw-bold">🏦 Private Bank</h5>
+        <p class="text-muted small">
+          Secure • Smart • Simple Banking for everyone.  
+          Your trusted partner for all digital transactions.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-4">
+        <h6 class="fw-bold mb-3">Quick Links</h6>
+        <ul class="list-unstyled">
+          <li><a href="{{ url_for('dashboard') }}" class="text-decoration-none text-light">Dashboard</a></li>
+          <li><a href="{{ url_for('transactions') }}" class="text-decoration-none text-light">Transactions</a></li>
+          <li><a href="{{ url_for('transfer') }}" class="text-decoration-none text-light">Transfer Money</a></li>
+          <li><a href="{{ url_for('paybill') }}" class="text-decoration-none text-light">Pay Bills</a></li>
+        </ul>
+      </div>
+
+      <!-- Support & Contact -->
+      <div class="col-md-4">
+        <h6 class="fw-bold mb-3">Support</h6>
+        <ul class="list-unstyled">
+          <li><a href="{{ url_for('support') }}" class="text-decoration-none text-light">Support / FAQ</a></li>
+          <li><a href="mailto:support@bank.com" class="text-decoration-none text-light">Email: support@bank.com</a></li>
+          <li><a href="#" class="text-decoration-none text-light">Privacy Policy</a></li>
+          <li><a href="#" class="text-decoration-none text-light">Terms & Conditions</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="border-secondary my-3">
+
+    <div class="text-center small text-muted">
+      © {{ now().year if now else 2025 }} Private Bank. All rights reserved.
+    </div>
+  </div>
+</footer>
+<!-- ======= End Footer ======= -->
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>

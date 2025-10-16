@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="close-btn"><a href="{{ url_for('dashboard') }}" class="btn btn-secondary">&times;</a></div>
+<h1>Account Details</h1>
+<div class="card p-4 elevated body-text">
+  <p><strong>Name:</strong> {{ user.name }}</p>
+  <p><strong>Email:</strong> {{ user.email }}</p>
+  <p><strong>Account Number:</strong> {{ user.account_number }}</p>
+  <p><strong>IFSC Code:</strong> {{ user.ifsc_code }}</p>
+  <p><strong>Account Type:</strong> {{ user.account_type }}</p>
+  <p><strong>Current Balance:</strong> ₹{{ "{:,.2f}".format(user.balance) }}</p>
+  <p><strong>Address:</strong> {{ user.address or 'N/A' }}</p>
+  <p><strong>Phone:</strong> {{ user.phone or 'N/A' }}</p>
+  <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+</div>
+{% endblock %}

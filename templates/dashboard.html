@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">💰 Dashboard</h2>
+<p class="lead">Hello, <strong>{{ session['name'] }}</strong></p>
+<p class="lead">Account Number: <strong>{{ session['account_number'] }}</strong></p>
+<p class="lead">Account Type: <strong>{{ session['account_type'] }}</strong></p>
+<p class="lead">Current Balance: <strong>₹{{ balance }}</strong></p>
+
+
+<div id="loadingSpinner" class="spinner">
+  <div class="spinner-content"></div>
+  <div class="spinner-text">Loading...</div>
+</div>
+
+<div class="row mt-4">
+
+  <!-- ===== Account Management ===== -->
+  <div class="col-md-4">
+    <div class="card text-center card-hover">
+      <h5>Account Details</h5>
+      <p>View your account info and statements.</p>
+      <a href="{{ url_for('account_details') }}" class="btn btn-primary w-100">View Account</a>
+    </div>
+  </div>
+
+
+    <!-- ===== Transactions & Funds ===== -->
+  <div class="col-md-4">
+    <div class="card text-center card-hover">
+      <h5>Deposit Money</h5>
+      <p>Add funds to your account safely.</p>
+      <a href="{{ url_for('deposit') }}" class="btn btn-success w-100">Deposit</a>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card text-center card-hover">
+      <h5>Withdraw Money</h5>
+      <p>Withdraw funds from your account.</p>
+      <a href="{{ url_for('withdraw') }}" class="btn btn-warning w-100">Withdraw</a>
+    </div>
+  </div>
+  <div class="col-md-4 mt-4">
+    <div class="card text-center card-hover">
+      <h5>Transfer Money</h5>
+      <p>Send money securely to others.</p>
+      <a href="{{ url_for('transfer') }}" class="btn btn-primary w-100">Transfer</a>
+    </div>
+  </div>
+
+
+ <!-- ===== Payments & Bills ===== -->
+  <div class="col-md-4 mt-4">
+    <div class="card text-center card-hover">
+      <h5>Pay Bills</h5>
+      <p>Manage and pay your utility bills.</p>
+      <a href="{{ url_for('paybill') }}" class="btn btn-info w-100">Pay Bills</a>
+    </div>
+  </div>
+  <div class="col-md-4 mt-4">
+    <div class="card text-center">
+      <h5>Saved Billers</h5>
+      <p>Manage your saved billers (coming soon).</p>
+      <button class="btn btn-secondary w-100" disabled>Saved Billers</button>
+    </div>
+  </div>
+
+  <!-- ===== Cards Section ===== -->
+  <div class="col-md-4 mt-4">
+    <div class="card text-center">
+      <h5>Manage Cards</h5>
+      <p>View and manage debit/credit cards.</p>
+      <button class="btn btn-secondary w-100" disabled>Cards</button>
+    </div>
+  </div>
+
+  <!-- ===== Loans & Investments ===== -->
+  <div class="col-md-4 mt-4">
+    <div class="card text-center">
+      <h5>Loans & FD/RD</h5>
+      <p>Apply for loans or open deposits.</p>
+      <button class="btn btn-secondary w-100" disabled>Loans/FD</button>
+    </div>
+  </div>
+
+  <!-- ===== Notifications & Alerts ===== -->
+  <div class="col-md-4 mt-4">
+    <div class="card text-center">
+      <h5>Notifications</h5>
+      <p>View your alerts and messages.</p>
+      <button class="btn btn-secondary w-100" disabled>Notifications</button>
+    </div>
+  </div>
+
+  <!-- ===== Support / Help ===== -->
+  <div class="col-md-4 mt-4">
+    <div class="card text-center">
+      <h5>Support / FAQ</h5>
+      <p>Contact support or view FAQs.</p>
+      <a href="{{ url_for('support') }}" class="btn btn-primary w-100">Support</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Transaction History Shortcut ===== -->
+<div class="mt-4">
+    <a href="{{ url_for('transactions') }}" class="btn btn-dark w-100">View Transaction History</a>
+</div>
+
+{% endblock %}
+
+
+
+
+

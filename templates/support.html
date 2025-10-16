@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="close-btn"><a href="{{ url_for('dashboard') }}" class="btn btn-secondary">&times;</a></div>
+<div class="container mt-4 mb-5">
+  <div class="text-center mb-4">
+    <h2 class="fw-bold text-primary">💬 Support & FAQ</h2>
+    <p class="text-muted">Need help? We're here 24/7 to assist you.</p>
+  </div>
+
+  <!-- Support Info -->
+  <div class="card shadow-sm p-4 mb-5 border-0">
+    <h4 class="text-success mb-3">📞 Contact Support</h4>
+    <p>If you’re facing any issues with your account, payments, or transactions, please reach out to us using the details below.</p>
+    <ul class="list-unstyled fs-5 mt-3">
+      <li><strong>Email:</strong> <a href="mailto:support@bank.com" class="text-decoration-none">support@bank.com</a></li>
+      <li><strong>Phone:</strong> +1-800-123-4567</li>
+      <li><strong>Live Chat:</strong> Available 24/7 on our website</li>
+    </ul>
+    <p class="mt-3 text-muted">Typical response time: <strong>within 2 hours</strong></p>
+  </div>
+
+  <!-- FAQ Section -->
+  <div class="card shadow-sm p-4 border-0">
+    <h4 class="text-info mb-3">❓ Frequently Asked Questions</h4>
+
+    <div class="accordion" id="faqAccordion">
+      <!-- FAQ 1 -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="faq1">
+          <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="true">
+            How do I reset my password?
+          </button>
+        </h2>
+        <div id="collapse1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            Go to the <strong>Login</strong> page → click <strong>“Forgot Password?”</strong> → enter your registered email to receive a reset link.
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 2 -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="faq2">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
+            How can I check my transaction history?
+          </button>
+        </h2>
+        <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            Log in to your account and navigate to the <strong>Dashboard</strong>. You can view, search, and filter your transactions there.
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 3 -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="faq3">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3">
+            What should I do if my payment fails?
+          </button>
+        </h2>
+        <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            Please wait a few minutes and check your balance. If the amount is deducted but not received by the biller, contact support with the transaction ID.
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 4 -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="faq4">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4">
+            How do I update my personal details?
+          </button>
+        </h2>
+        <div id="collapse4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            Go to your <strong>Profile</strong> page → click <strong>“Edit”</strong> → update your details → and save changes.
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 5 -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="faq5">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse5">
+            How do I contact support directly?
+          </button>
+        </h2>
+        <div id="collapse5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            You can email us at <a href="mailto:support@bank.com">support@bank.com</a> or call +1-800-123-4567 anytime — we’re available 24/7.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

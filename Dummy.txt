@@ -1,0 +1,90 @@
+💰 1. Account Management
+
+✅ View Account Balance
+
+✅ View Account Details (Account Number, IFSC, Account Type)
+
+✅ Update Personal Details (Name, Address, Phone, etc.)
+
+✅ Change Password / Security Settings
+
+✅ View Account Statements (PDF/Printable)
+
+💵 2. Transactions & Funds
+
+✅ Deposit Money
+
+✅ Withdraw Money
+
+✅ Transfer Funds (To another account or another bank)
+
+✅ Transaction History / Mini Statement
+
+✅ Scheduled Transfers (future payments automatically)
+
+🧾 3. Payments & Bills
+
+✅ Pay Utility Bills (Electricity, Water, Gas, Internet, Mobile Recharge)
+
+✅ Manage Saved Billers
+
+✅ View Bill Payment History
+
+✅ Set Auto-Pay for recurring bills
+
+💳 4. Cards Section
+
+🪪 View Debit/Credit Cards linked to your account
+
+🧾 Check Card Limit, Transactions
+
+🔒 Block / Unblock Card
+
+💵 Request New Card / Replacement
+
+📈 5. Loans & Investments
+
+💰 Apply for Loan (Personal / Home / Car)
+
+🧾 View Loan Status & Repayment Schedule
+
+📊 Fixed Deposit (FD) / Recurring Deposit (RD) Options
+
+💸 Interest Calculator
+
+🔔 6. Notifications & Alerts
+
+📬 Email / SMS Alerts for transactions
+
+⚠️ Security Alerts (Failed logins, suspicious activity)
+
+🔔 Notification Center on Dashboard
+
+👤 7. User Profile
+
+🧑‍💼 Profile Info (Name, Email, Address)
+
+🖼️ Upload Profile Picture
+
+🔒 Change Password / Set Security Questions
+
+🧾 KYC Verification Status
+
+🧠 8. Support / Help
+
+📞 Contact Support / Live Chat
+
+📬 Feedback Form
+
+❓ FAQ Section
+
+🗂️ Terms & Privacy Policy
+
+
+
+
+
+<div class="mt-4">
+    <a href="{{ url_for('transactions') }}" class="btn btn-dark w-100">View Transaction History</a>
+</div>
+{% endblock %}
